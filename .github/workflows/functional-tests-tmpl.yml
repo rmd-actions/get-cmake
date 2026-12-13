@@ -36,7 +36,7 @@ jobs:
       with:
         submodules: true
         token: ${{ github.token }}
-    - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
       with:
         node-version: '24.x'
     - uses: ./
@@ -44,6 +44,7 @@ jobs:
       with:
         cmakeVersion: ${{ fromJSON(matrix.versions).cmake }}
         ninjaVersion: ${{ fromJSON(matrix.versions).ninja }}
+        allowUnverifiedNightly: ${{ fromJSON(matrix.versions).cmake == 'nightly' }}
     - name: CMake version check ${{ fromJSON(matrix.versions).cmake }}
       env:
         CMAKE_REQUESTED_VER: ${{ fromJSON(matrix.versions).cmake }}
@@ -57,6 +58,9 @@ jobs:
             ;;
           'latestrc')
             EXPECTED_CMAKE_VER=`cat .latestrc_cmake_version`
+            ;;
+          'nightly')
+            EXPECTED_CMAKE_VER='[0-9]+\.[0-9]+\.[0-9]{8}-g[0-9a-f]+'
             ;;
           \~*)
             # Drop initial ~
