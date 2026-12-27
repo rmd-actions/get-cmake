@@ -36,7 +36,7 @@ jobs:
       with:
         name: catalog
       if: inputs.generate-catalog != true
-    - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
       with:
         node-version: '24.x'
     - run: npm install
@@ -108,6 +108,8 @@ jobs:
         if (( ${#NEW_VERSIONS[@]} )); then
           NEW_VERSIONS_TEXT=$(IFS=,; echo "${NEW_VERSIONS[*]}")
           echo "NEW_VERSIONS=${NEW_VERSIONS_TEXT}" >> "$GITHUB_ENV"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -u
           git commit -m "New tool version(s): $NEW_VERSIONS_TEXT"
           echo "createpr=true" >> $GITHUB_OUTPUT
@@ -118,7 +120,7 @@ jobs:
       if: ${{ inputs.generate-catalog == true && github.ref == 'refs/heads/main' }}
 
     - name: Create the PR for new CMake or Ninja versions
-      uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1  # v8
+      uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1  # v8
       with:
         title: '[Automated] Adding ${{ env.NEW_VERSIONS }}'
         body: "Add to catalog new tool version(s): ${{ env.NEW_VERSIONS }}"
